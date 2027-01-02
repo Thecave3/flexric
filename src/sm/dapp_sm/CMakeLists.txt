@@ -19,9 +19,9 @@ set(SM_ENCODING_DAPP_SRC
 
 if(SM_ENCODING_DAPP STREQUAL "ASN")
   # The E2SM-DAPP ASN.1 codec lives in libe3; flexric only adapts its IR structs to it.
-  find_package(libe3 0.3.0 CONFIG QUIET COMPONENTS e2sm_dapp)
+  find_package(libe3 0.7.6 CONFIG QUIET COMPONENTS e2sm_dapp)
   if(NOT libe3_FOUND)
-    message(FATAL_ERROR "E2SM-DAPP needs libe3 >= 0.3.0 built with LIBE3_ENABLE_E2SM_DAPP; install it or set CMAKE_PREFIX_PATH")
+    message(FATAL_ERROR "E2SM-DAPP needs libe3 >= 0.7.6 built with LIBE3_ENABLE_E2SM_DAPP; install it or set CMAKE_PREFIX_PATH")
   endif()
   # Consumers of dapp_sm_static (tests in other directories) resolve the link dependency too.
   set_target_properties(libe3::e2sm_dapp PROPERTIES IMPORTED_GLOBAL TRUE)
@@ -66,7 +66,7 @@ if(SM_ENCODING_DAPP STREQUAL "ASN")
                           libe3::e2sm_dapp
                           ${DAPP_CXX_RUNTIME}
                         )
-  # Keep libe3's C/C++ API and its asn1c runtime out of libdapp_sm.so's exports.
+  # Keep libe3's C/C++ API and the Spectrum codec's asn1c runtime out of libdapp_sm.so's exports.
   if(APPLE)
     target_link_options(dapp_sm PRIVATE "LINKER:-load_hidden,$<TARGET_FILE:libe3::e2sm_dapp>")
   else()
